@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { RoomSceneProps } from './RoomProps';
 import { FlyerPaper } from '../common/FlyerPaper';
+import { withParticle } from '../../utils/korean';
 
 export const ProfOfficeScene: React.FC<RoomSceneProps> = ({
   progress,
@@ -208,7 +209,7 @@ export const ProfOfficeScene: React.FC<RoomSceneProps> = ({
                       onPlaySfx('error');
                       setLaptopTab('desktop');
                       onSetZoom(null);
-                      onMessage(`${playerName}님은 조용히 노트북을 닫았다.`);
+                      onMessage(`${withParticle(playerName, '은/는')} 조용히 노트북을 닫았다.`);
                     }, 1250);
                   }}
                   className="flex flex-col items-center gap-2.5 p-4 bg-white/85 hover:bg-white rounded-xl border-2 border-[#5C534E] cursor-pointer transition-transform active:scale-95"
